@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit and Caboodle</title>
+  <meta name="description" content="You play the drums. The band follows you.">
+  <meta name="theme-color" content="#f2b134">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231c1b19'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%23fff6e0'/%3E%3Ccircle cx='50' cy='50' r='13' fill='%23cf3620'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mood="waiting">
+  <div class="start" id="start">
+    <div class="start-card">
+      <h1 class="logo big">Kit <i>and</i> Caboodle</h1>
+      <p class="start-say">You play the drums. The band follows you.</p>
+      <div class="start-buttons">
+        <button class="btn hot" id="startBtn" type="button" autofocus>Let me play</button>
+        <button class="btn" id="startDemo" type="button">Show me how it goes</button>
+      </div>
+      <p class="start-small">Got a drum kit? Plug it in first, and say yes if the browser asks about MIDI. No kit? Tap the drums on the screen.</p>
+    </div>
+  </div>
+
+  <header class="top">
+    <h1 class="logo">Kit <i>and</i> Caboodle</h1>
+    <div class="song">
+      <button class="btn round" id="prevSong" type="button" aria-label="Song before">◀</button>
+      <div class="song-name"><strong id="songTitle"></strong><span id="songKind"></span></div>
+      <button class="btn round" id="nextSong" type="button" aria-label="Next song">▶</button>
+    </div>
+    <div class="tools">
+      <button class="light" id="drumLight" type="button"><span class="dot"></span><span class="light-text">Drums</span></button>
+      <button class="light" id="keysLight" type="button"><span class="dot"></span><span class="light-text">Keyboard</span></button>
+      <button class="btn" id="demoBtn" type="button" aria-pressed="false">Demo</button>
+      <button class="btn" id="setupBtn" type="button">Set up</button>
+    </div>
+  </header>
+
+  <div class="ask" id="ask" hidden role="alert">
+    <p>Something new is playing: <strong id="askName"></strong>. What is it?</p>
+    <div><button class="btn hot" data-role="drums" type="button">A drum kit</button>
+    <button class="btn" data-role="keys" type="button">A keyboard</button>
+    <button class="btn" data-role="off" type="button">Ignore it</button></div>
+  </div>
+
+  <main>
+    <section class="wall" aria-label="What the band is doing">
+      <div class="says">
+        <p class="section" id="section" aria-live="polite">Play a beat</p>
+        <p class="hint" id="hint"></p>
+      </div>
+      <div class="chord-box">
+        <p class="chord" id="chord"></p>
+        <p class="next"><span id="nextLabel">next</span> <b id="next"></b></p>
+      </div>
+      <div class="beats" id="beats" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div>
+      <div class="facts">
+        <div class="fact tempo"><b id="bpm">–</b><span>beats a minute</span>
+          <div class="speed"><button class="btn tiny" id="halfBtn" type="button" title="The band is playing twice as fast as me">Half</button><button class="btn tiny" id="doubleBtn" type="button" title="The band is playing half as fast as me">Double</button></div>
+        </div>
+        <div class="fact hit"><b id="lastDrum">–</b><span>you hit</span></div>
+        <div class="fact loud"><div class="meter" aria-hidden="true"><i id="level"></i></div><span id="levelSay">how loud</span></div>
+      </div>
+      <div class="band">
+        <figure class="player" id="cab">
+          <svg viewBox="0 0 120 170" aria-hidden="true">
+            <g class="bob"><path class="wood" d="M60 48c-13 0-19 8-19 18 0 8 3 12-4 18-10 8-16 18-16 32 0 26 17 44 39 44s39-18 39-44c0-14-6-24-16-32-7-6-4-10-4-18 0-10-6-18-19-18z"/>
+            <rect class="ink" x="54" y="4" width="12" height="78" rx="4"/><path class="peg" d="M46 12h28M46 24h28"/>
+            <path class="strings" d="M57 20v120M63 20v120"/>
+            <g class="eyes"><circle cx="43" cy="108" r="9"/><circle cx="77" cy="108" r="9"/><circle class="pupil" cx="45" cy="109" r="4"/><circle class="pupil" cx="75" cy="109" r="4"/></g>
+            <path class="lids" d="M34 109q9 7 18 0M68 109q9 7 18 0"/><path class="mouth" d="M48 134q12 9 24 0"/></g>
+          </svg>
+          <figcaption><strong>Cab</strong> on bass<span id="cabSay"></span></figcaption>
+        </figure>
+        <figure class="player" id="oodle">
+          <svg viewBox="0 0 190 170" aria-hidden="true">
+            <g class="bob"><rect class="wood" x="12" y="38" width="166" height="112" rx="26"/>
+            <g class="eyes"><circle cx="66" cy="68" r="13"/><circle cx="124" cy="68" r="13"/><circle class="pupil" cx="69" cy="70" r="6"/><circle class="pupil" cx="121" cy="70" r="6"/></g>
+            <path class="lids" d="M53 69q13 10 26 0M111 69q13 10 26 0"/>
+            <g class="teeth"><rect x="32" y="94" width="126" height="40" rx="8"/><path class="gaps" d="M50 94v40M68 94v40M86 94v40M104 94v40M122 94v40M140 94v40"/>
+            <path class="blacks" d="M50 94v22M68 94v22M104 94v22M122 94v22M140 94v22"/></g></g>
+          </svg>
+          <figcaption><strong>Oodle</strong> on keys<span id="oodleSay"></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chords" aria-label="Chords for a second player">
+      <button class="chord-key song-picks" id="songPicks" type="button" aria-pressed="true">Song picks</button>
+      <div class="chord-keys" id="chordKeys"></div>
+    </section>
+
+    <section class="kit-wrap" aria-label="Drums">
+      <svg class="kit" id="kit" viewBox="0 0 900 340"></svg>
+    </section>
+  </main>
+
+  <dialog class="setup" id="setup" aria-labelledby="setupTitle">
+    <div id="setupMain">
+      <header><h2 id="setupTitle">Set up</h2><button class="btn round" id="setupClose" type="button" aria-label="Close">✕</button></header>
+
+      <section>
+        <h3>What is plugged in</h3>
+        <p id="midiSay"></p>
+        <button class="btn hot" id="connectBtn" type="button">Connect</button>
+        <ul class="devices" id="devices"></ul>
+      </section>
+
+      <section>
+        <h3>My drum kit</h3>
+        <p>Most kits work straight away. If a drum lights up wrongly, teach me yours: you hit each drum once.</p>
+        <div class="row"><button class="btn hot" id="teachBtn" type="button">Teach me your kit</button>
+        <button class="btn" id="forgetBtn" type="button">Forget my kit</button></div>
+        <label class="line">One more sound for <select id="extraDrum"></select><button class="btn tiny" id="extraBtn" type="button">Listen</button></label>
+        <p class="note" id="extraSay" role="status"></p>
+        <label class="check"><input type="checkbox" id="midiDrums"> Play drum sounds from here too, when I hit my kit</label>
+        <p class="note">Leave this off if your kit makes its own sound.</p>
+      </section>
+
+      <section>
+        <h3>How loud</h3>
+        <div class="sliders" id="sliders"></div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="bassOn" checked> Bass</label>
+          <label class="check"><input type="checkbox" id="keysOn" checked> Keys</label>
+          <label class="check"><input type="checkbox" id="padOn" checked> Strings</label>
+        </div>
+      </section>
+
+      <section>
+        <h3>Chords from a keyboard</h3>
+        <p>Twelve keys play twelve chords that suit the song. The keys above them play a tune.</p>
+        <label class="line">Chord keys start at <select id="base"><option value="36">C2</option><option value="48">C3</option><option value="60">C4</option></select></label>
+        <label class="line">A new chord starts on <select id="changeAt"><option value="bar">the next bar</option><option value="half">the next half bar</option><option value="beat">the next beat</option></select></label>
+        <label class="line">Chord spice <select id="spice"><option value="1">Plain</option><option value="2">Spicy (sevenths)</option><option value="3">Extra spicy (ninths)</option></select></label>
+        <details><summary>Knobs and pads</summary>
+          <p class="note" id="learnSay">Press Teach, then move a knob or hit a pad on the keyboard.</p>
+          <ul class="learn" id="learn"></ul>
+          <button class="btn tiny" id="resetMap" type="button">Put them back</button>
+        </details>
+      </section>
+
+      <section>
+        <h3>Play other instruments</h3>
+        <label class="line">Send the band to <select id="output"></select></label>
+        <p class="note">Keys go out on channel 1, bass on 2, strings on 4 and the tune on 5.</p>
+      </section>
+    </div>
+
+    <div class="lesson" id="lesson" hidden>
+      <p class="lesson-count" id="lessonCount"></p>
+      <p class="lesson-ask" id="lessonAsk"></p>
+      <p class="lesson-say" id="lessonSay" role="status"></p>
+      <div class="row"><button class="btn" id="lessonBack" type="button">Go back one</button><button class="btn" id="lessonSkip" type="button">I don't have one</button><button class="btn" id="lessonStop" type="button">Stop</button></div>
+      <p class="note">On the drum stool? If you don't have the drum it asks for, hit the kick to skip it.</p>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

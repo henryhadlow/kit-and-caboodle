@@ -3,6 +3,7 @@ import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
 import { perform, BEATS } from '../js/drummer.js';
 import { mark } from '../js/accuracy.js';
+import { Listener } from '../js/listener.js';
 
 const SEEDS = 25;
 const DRUMMERS = {
@@ -28,7 +29,7 @@ const ROWS = [
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 function row({ name, plan }) {
   const rs = [];
-  for (const p of plan) for (let seed = 1; seed <= SEEDS; seed++) rs.push(mark(perform({ ...p, seed })));
+  for (const p of plan) for (let seed = 1; seed <= SEEDS; seed++) rs.push(mark(perform({ ...p, seed }), { listener: (tracker) => new Listener(tracker) }));
   const ok = rs.filter((r) => Number.isFinite(r.lockBeats));
   const avg = (f, digits = 0) => (ok.length ? mean(ok.map(f)).toFixed(digits) : '-');
   return [name.padEnd(38), `${ok.length}/${rs.length}`, avg((r) => r.lockBeats, 1), avg((r) => r.typical), avg((r) => r.worst95),

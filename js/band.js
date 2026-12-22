@@ -215,7 +215,8 @@ export class Band {
       this.releaseAll(now);
       L.reset();
       this.chord = null;
-      this.waitingChord = null;
+      // The next go starts with the song's own chords, in case the keyboard player has wandered off.
+      this.songHasChords();
       this.setStatus('waiting');
     } else if (type === 'relock') {
       const barsIn = this.barInSection();

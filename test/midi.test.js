@@ -170,9 +170,10 @@ test('raw MIDI from a kit starts, leads and stops the band, while the keyboard p
     if (now > p.end) midi.receive(LAB, [0x80, 72, 0], now);
     band.tick();
     statuses.add(band.status);
+    if (band.status === 'ringing') assert.equal(band.chordsFrom, 'player');
   }
   assert.deepEqual([...statuses], ['waiting', 'listening', 'ready', 'playing', 'ringing']);
-  assert.equal(band.chordsFrom, 'player');
+  assert.equal(band.chordsFrom, 'song'); // ready for the drummer to play alone
   assert.ok(played > 60);
   assert.equal(on.size, 0, [...on.keys()].join());
   assert.equal(band.status, 'waiting');
