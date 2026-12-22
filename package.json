@@ -1,0 +1,12 @@
+{
+  "name": "kit-and-caboodle",
+  "version": "0.1.0",
+  "description": "A browser band that follows a drummer: play any beat and a bass player and a keyboard player join in.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8106",
+    "test": "node --test",
+    "accuracy": "node tools/accuracy.js"
+  }
+}
